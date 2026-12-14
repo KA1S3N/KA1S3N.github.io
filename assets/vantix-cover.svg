@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-labelledby="title desc">
+  <title id="title">Vantix HUB</title>
+  <desc id="desc">A polished violet and blue V emblem for Vantix HUB, a Roblox scripts hub.</desc>
+  <defs>
+    <linearGradient id="mark" x1="174" y1="142" x2="621" y2="642" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9B6BFF"/>
+      <stop offset=".48" stop-color="#684BFF"/>
+      <stop offset="1" stop-color="#28A8FF"/>
+    </linearGradient>
+    <linearGradient id="inner" x1="294" y1="235" x2="510" y2="552" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#C9B5FF"/>
+      <stop offset="1" stop-color="#76C7FF"/>
+    </linearGradient>
+    <linearGradient id="word" x1="225" y1="658" x2="587" y2="658" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A184FF"/>
+      <stop offset="1" stop-color="#56B9FF"/>
+    </linearGradient>
+    <filter id="glow" x="82" y="85" width="636" height="624" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+  </defs>
+  <path d="M195 163 371 561c9 20 20 30 33 30s24-10 33-30l168-378c10-22 1-39-18-39h-86c-13 0-23 7-29 21L404 405 331 165c-5-15-15-22-30-22h-87c-23 0-30 8-19 20Z" fill="url(#mark)" opacity=".34" filter="url(#glow)"/>
+  <path d="M201 157c-7-15 1-25 17-25h80c14 0 23 7 28 20l78 225 93-255c5-13 14-20 29-20h82c18 0 26 13 19 29L445 556c-9 20-22 30-41 30-18 0-31-10-40-30L201 157Z" fill="url(#mark)"/>
+  <path d="M279 205h27l96 277 114-277h28L445 524c-12 28-22 42-41 42-18 0-29-14-40-42L279 205Z" fill="url(#inner)" opacity=".22"/>
+  <path d="m186 153 32 16 138 366c12 29 21 42 40 42 20 0 30-14 42-42l148-347 34-14-160 382c-16 38-34 57-64 57-29 0-47-19-63-57L186 153Z" fill="#FFFFFF" opacity=".13"/>
+  <path d="M248 613h304" fill="none" stroke="url(#word)" stroke-width="2" stroke-linecap="round" opacity=".48"/>
+  <text x="400" y="673" text-anchor="middle" fill="url(#word)" font-family="Inter, Arial, sans-serif" font-size="48" font-weight="800" letter-spacing="8">VANTIX</text>
+  <text x="400" y="718" text-anchor="middle" fill="url(#word)" font-family="Inter, Arial, sans-serif" font-size="25" font-weight="800" letter-spacing="8">HUB</text>
+</svg>

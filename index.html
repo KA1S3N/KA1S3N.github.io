@@ -10,22 +10,24 @@
     <meta name="author" content="Kaizen">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <meta name="theme-color" content="#dc2626">
+    <link rel="canonical" href="https://ka1s3n.github.io/">
     
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Vantix HUB">
     <meta property="og:title" content="Vantix HUB by Kaizen | Roblox Scripts for TFB &amp; ATF Match Pitch">
     <meta property="og:description" content="Explore Vantix HUB by Kaizen — official Luau script loaders for Touch Football (TFB) and ATF Match Pitch. Holiday Frost Edition 2026.">
-    <meta property="og:image" content="assets/vantix-cover.png">
+    <meta property="og:image" content="https://ka1s3n.github.io/assets/vantix-cover.svg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
+    <meta property="og:url" content="https://ka1s3n.github.io/">
     
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Vantix HUB by Kaizen | Roblox TFB &amp; ATF Scripts">
     <meta name="twitter:description" content="Official Vantix HUB showcase by Kaizen for Touch Football (TFB) and ATF Match Pitch.">
-    <meta name="twitter:image" content="assets/vantix-cover.png">
+    <meta name="twitter:image" content="https://ka1s3n.github.io/assets/vantix-cover.svg">
     
-    <link rel="icon" href="assets/vantix-cover.png" type="image/png">
-    <link rel="apple-touch-icon" href="assets/vantix-cover.png">
+    <link rel="icon" href="assets/vantix-cover.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/vantix-cover.svg">
     
     <script type="application/ld+json">
     {
@@ -33,16 +35,23 @@
       "@graph": [
         {
           "@type": "WebSite",
-          "@id": "#website",
+          "@id": "https://ka1s3n.github.io/#website",
+          "url": "https://ka1s3n.github.io/",
           "name": "Vantix HUB",
           "alternateName": ["Vantix Hub by Kaizen", "Vantix", "فانتكس هوب"],
-          "description": "Official Roblox script showcase of Kaizen featuring Vantix HUB for Touch Football (TFB) and ATF Match Pitch."
+          "description": "Official Roblox script showcase of Kaizen featuring Vantix HUB for Touch Football (TFB) and ATF Match Pitch.",
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": "https://ka1s3n.github.io/?project={search_term_string}",
+            "query-input": "required name=search_term_string"
+          }
         },
         {
           "@type": "SoftwareApplication",
           "name": "Vantix HUB",
           "operatingSystem": "Roblox",
           "applicationCategory": "GameApplication",
+          "url": "https://ka1s3n.github.io/",
           "author": {
             "@type": "Person",
             "name": "Kaizen"
@@ -57,12 +66,17 @@
         {
           "@type": "SiteNavigationElement",
           "name": ["Home", "About Kaizen", "Scripts Hub"],
-          "url": ["#home", "#about", "#projects"]
+          "url": [
+            "https://ka1s3n.github.io/#home",
+            "https://ka1s3n.github.io/#about",
+            "https://ka1s3n.github.io/#projects"
+          ]
         },
         {
           "@type": "Person",
           "name": "Kaizen",
           "jobTitle": "Roblox & Luau Developer",
+          "url": "https://ka1s3n.github.io/",
           "sameAs": [
             "https://discord.gg/M7wtkdjYry"
           ]
@@ -204,8 +218,8 @@
                 <div class="flex items-center justify-between h-20">
                     <div class="flex-shrink-0 flex items-center">
                         <a href="#home" class="flex items-center gap-3 group" aria-label="Vantix HUB Home">
-                            <div class="relative w-10 h-10 rounded-xl overflow-hidden border border-amber-400/40 bg-brand-card shadow-[0_0_15px_rgba(220,38,38,0.3)] group-hover:scale-105 transition-transform">
-                                <img src="assets/vantix-cover.png" alt="Vantix HUB Logo" class="w-full h-full object-cover">
+                            <div class="relative w-10 h-10 rounded-xl overflow-hidden border border-amber-400/40 bg-brand-card shadow-[0_0_15px_rgba(220,38,38,0.3)] group-hover:scale-105 transition-transform flex items-center justify-center">
+                                <img src="assets/vantix-cover.svg" alt="Vantix HUB Logo" class="w-full h-full object-contain p-1">
                             </div>
                             <div class="flex items-baseline gap-1">
                                 <span class="font-display font-bold text-xl sm:text-2xl tracking-tight text-white">VANTIX</span>
@@ -282,8 +296,8 @@
                 </div>
 
                 <div class="flex justify-center mb-6">
-                    <div class="relative w-24 h-24 sm:w-28 sm:h-28 rounded-3xl overflow-hidden border-2 border-amber-400/50 shadow-[0_0_40px_rgba(220,38,38,0.35)] bg-brand-card">
-                        <img src="assets/vantix-cover.png" alt="Vantix HUB Official Emblem" class="w-full h-full object-cover">
+                    <div class="relative w-24 h-24 sm:w-28 sm:h-28 rounded-3xl overflow-hidden border-2 border-amber-400/50 shadow-[0_0_40px_rgba(220,38,38,0.35)] bg-brand-card flex items-center justify-center">
+                        <img src="assets/vantix-cover.svg" alt="Vantix HUB Official Emblem" class="w-full h-full object-contain p-2">
                     </div>
                 </div>
                 
@@ -397,7 +411,7 @@ VantixHUB:Init()</code></pre>
                 <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 mb-12 text-center sm:text-left">
                     <div class="flex flex-col items-center sm:items-start">
                         <a href="#home" class="flex items-center gap-2.5 mb-4 group" aria-label="Vantix HUB Home">
-                            <img src="assets/vantix-cover.png" alt="Vantix HUB" class="h-8 w-8 rounded-lg object-cover border border-amber-400/40">
+                            <img src="assets/vantix-cover.svg" alt="Vantix HUB" class="h-8 w-8 rounded-lg object-contain border border-amber-400/40 p-0.5 bg-brand-card">
                             <span class="font-display font-bold text-lg text-white">VANTIX <span class="text-amber-400">HUB</span></span>
                         </a>
                         <p class="text-emerald-200/50 text-xs leading-relaxed max-w-xs" dir="ltr" data-i18n="footer_desc">
@@ -449,8 +463,8 @@ VantixHUB:Init()</code></pre>
 
     <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 pointer-events-none"></div>
 
-    <script src="translationsmain.js?v=1.0.0"></script>
-    <script src="projects.js?v=1.0.0"></script>
+    <script src="translationsmain.js?v=1.1.0"></script>
+    <script src="projects.js?v=1.1.0"></script>
 
     <script>
         document.getElementById('year').textContent = new Date().getFullYear();
@@ -661,6 +675,31 @@ VantixHUB:Init()</code></pre>
             }
         }
 
+        // Fetch official Roblox game banner via RoProxy for projects with placeId
+        async function hydrateRobloxBanners() {
+            if (!Array.isArray(allProjects)) return;
+            const targets = allProjects.filter(p => p.placeId && !p._bannerLoaded);
+            await Promise.all(targets.map(async (proj) => {
+                proj._bannerLoaded = true;
+                try {
+                    const uRes = await fetch(`https://apis.roproxy.com/universes/v1/places/${proj.placeId}/universe`);
+                    if (!uRes.ok) return;
+                    const uData = await uRes.json();
+                    if (!uData || !uData.universeId) return;
+                    const tRes = await fetch(`https://thumbnails.roproxy.com/v1/games/multiget/thumbnails?universeIds=${uData.universeId}&countPerUniverse=1&defaults=true&size=768x432&format=Png&isCircular=false`);
+                    if (!tRes.ok) return;
+                    const tData = await tRes.json();
+                    const imgUrl = tData?.data?.[0]?.thumbnails?.[0]?.imageUrl;
+                    if (imgUrl) {
+                        proj.imageUrl = imgUrl;
+                        document.querySelectorAll(`[data-project-img="${slugify(proj.name)}"]`).forEach(imgEl => {
+                            imgEl.src = imgUrl;
+                        });
+                    }
+                } catch (_err) {}
+            }));
+        }
+
         window.openModal = function(index) {
             const project = window.filteredProjectsData[index];
             if(!project) return;
@@ -724,7 +763,9 @@ VantixHUB:Init()</code></pre>
                 </button>
                 <div class="w-full h-48 md:h-auto md:w-2/5 bg-[#040806] p-4 flex items-center justify-center border-b md:border-b-0 md:border-r border-emerald-500/15 relative shrink-0">
                     <div class="absolute inset-0 bg-gradient-to-tr from-red-900/20 via-transparent to-emerald-900/20"></div>
-                    <img src="${project.imageUrl}" class="relative max-w-full max-h-[240px] md:max-h-[80%] object-contain rounded-xl drop-shadow-[0_0_25px_rgba(245,158,11,0.25)]" 
+                    <img src="${project.imageUrl}" data-project-img="${slugify(project.name)}"
+                         onerror="this.onerror=null; this.src='assets/vantix-cover.svg';"
+                         class="relative max-w-full max-h-[240px] md:max-h-[80%] object-contain rounded-xl drop-shadow-[0_0_25px_rgba(245,158,11,0.25)]" 
                          alt="${project.name} - Vantix HUB by Kaizen" loading="lazy" decoding="async">
                 </div>
                 <div class="w-full md:w-3/5 p-5 md:p-6 flex flex-col bg-brand-card overflow-hidden h-full">
@@ -767,6 +808,7 @@ VantixHUB:Init()</code></pre>
                 if (typeof myProjectsData === 'undefined') throw new Error("Local data not found");
                 allProjects = myProjectsData;
                 if (typeof initOybLanguageOnce === 'function') { initOybLanguageOnce(applyMainSiteLanguage); } else { applyMainSiteLanguage('en'); }
+                hydrateRobloxBanners();
                 checkURLForProject();
             } catch (error) {
                 document.getElementById('error-message').classList.remove('hidden');
@@ -830,7 +872,8 @@ VantixHUB:Init()</code></pre>
                 const cardHTML = `
                 <div class="bg-brand-card rounded-2xl border border-emerald-500/15 card-hover relative overflow-hidden flex flex-col h-full group">
                     <div class="h-48 w-full bg-[#040806] relative overflow-hidden flex items-center justify-center border-b border-emerald-500/15 cursor-pointer group/img" onclick="openModal(${index})">
-                        <img src="${project.imageUrl}" 
+                        <img src="${project.imageUrl}" data-project-img="${slugify(project.name)}"
+                             onerror="this.onerror=null; this.src='assets/vantix-cover.svg';"
                              alt="${project.name} | Vantix HUB by Kaizen" 
                              class="w-full h-full object-cover transition-transform duration-700 group-hover/img:scale-110 group-hover/img:blur-[2px]" 
                              loading="lazy" decoding="async">

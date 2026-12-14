@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth overflow-x-hidden w-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    
+    <title>Vantix HUB by Kaizen | Roblox Scripts for TFB &amp; ATF Match Pitch</title>
+    <meta name="description" content="Official Vantix HUB showcase by Kaizen. High-performance, optimized Roblox Luau scripts and loaders for Touch Football (TFB) and ATF Match Pitch. Join the Vantix Discord community.">
+    <meta name="keywords" content="Vantix HUB, Vantix Hub Roblox, Kaizen Roblox, Kaizen Scripts, TFB script, Touch Football script, Touch Football Vantix Hub, ATF Match Pitch script, Asociacion de Touch Football script, Roblox Luau scripts, Roblox football hub, فانتكس هوب, كايزن, سكربتات روبلوكس">
+    <meta name="author" content="Kaizen">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="theme-color" content="#dc2626">
+    
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Vantix HUB">
+    <meta property="og:title" content="Vantix HUB by Kaizen | Roblox Scripts for TFB &amp; ATF Match Pitch">
+    <meta property="og:description" content="Explore Vantix HUB by Kaizen — official Luau script loaders for Touch Football (TFB) and ATF Match Pitch. Holiday Frost Edition 2026.">
+    <meta property="og:image" content="assets/vantix-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Vantix HUB by Kaizen | Roblox TFB &amp; ATF Scripts">
+    <meta name="twitter:description" content="Official Vantix HUB showcase by Kaizen for Touch Football (TFB) and ATF Match Pitch.">
+    <meta name="twitter:image" content="assets/vantix-cover.png">
+    
+    <link rel="icon" href="assets/vantix-cover.png" type="image/png">
+    <link rel="apple-touch-icon" href="assets/vantix-cover.png">
+    
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "#website",
+          "name": "Vantix HUB",
+          "alternateName": ["Vantix Hub by Kaizen", "Vantix", "فانتكس هوب"],
+          "description": "Official Roblox script showcase of Kaizen featuring Vantix HUB for Touch Football (TFB) and ATF Match Pitch."
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "Vantix HUB",
+          "operatingSystem": "Roblox",
+          "applicationCategory": "GameApplication",
+          "author": {
+            "@type": "Person",
+            "name": "Kaizen"
+          },
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "description": "Optimized Roblox Luau script hub supporting Touch Football (TFB) and ATF Match Pitch."
+        },
+        {
+          "@type": "SiteNavigationElement",
+          "name": ["Home", "About Kaizen", "Scripts Hub"],
+          "url": ["#home", "#about", "#projects"]
+        },
+        {
+          "@type": "Person",
+          "name": "Kaizen",
+          "jobTitle": "Roblox & Luau Developer",
+          "sameAs": [
+            "https://discord.gg/M7wtkdjYry"
+          ]
+        }
+      ]
+    }
+    </script>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Space Grotesk', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        surface: {
+                            border: 'rgba(255, 255, 255, 0.12)'
+                        },
+                        brand: {
+                            dark: '#070d0a',
+                            card: '#0d1712',
+                            elevated: '#13221a',
+                            accent: '#dc2626',
+                            gold: '#f59e0b',
+                            emerald: '#10b981',
+                            glow: '#ef4444'
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-14px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #070d0a;
+            color: #ecfdf5;
+            overflow-x: hidden;
+            transition: background-color 0.3s;
+            width: 100%;
+            position: relative;
+        }
+        .bg-frost-pattern {
+            background-image:
+                radial-gradient(circle at 18% 15%, rgba(220, 38, 38, 0.14) 0%, transparent 42%),
+                radial-gradient(circle at 82% 20%, rgba(16, 185, 129, 0.14) 0%, transparent 40%),
+                radial-gradient(circle at 50% 85%, rgba(245, 158, 11, 0.08) 0%, transparent 45%);
+        }
+        .glow-crimson { text-shadow: 0 0 28px rgba(239, 68, 68, 0.55); }
+        .glow-gold { text-shadow: 0 0 24px rgba(245, 158, 11, 0.45); }
+        .card-hover { transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 14px 36px -10px rgba(220, 38, 38, 0.35), 0 0 0 1px rgba(245, 158, 11, 0.35);
+            border-color: rgba(245, 158, 11, 0.45);
+        }
+        .code-snippet { background: #040806; border-left: 4px solid #dc2626; }
+        .festive-border {
+            background: linear-gradient(90deg, rgba(220,38,38,0.6), rgba(245,158,11,0.7), rgba(16,185,129,0.6));
+        }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #070d0a; }
+        ::-webkit-scrollbar-thumb { background: #1e3a2b; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #dc2626; }
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+            will-change: opacity, visibility;
+        }
+        .fade-in-section.is-visible { opacity: 1; transform: none; }
+        .modal-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+        .modal-scroll::-webkit-scrollbar-track { background: transparent; }
+        .modal-scroll::-webkit-scrollbar-thumb { background: #dc2626; border-radius: 4px; }
+
+        body.lite-mode .hero-glow,
+        body.lite-mode #snow-canvas { display: none !important; }
+        body.lite-mode .animate-float,
+        body.lite-mode .animate-pulse-slow,
+        body.lite-mode .animate-spin { animation: none !important; }
+        body.lite-mode * { backdrop-filter: none !important; box-shadow: none !important; transition: none !important; }
+        body.lite-mode .bg-black-scrolled { background-color: #070d0a !important; }
+        [data-i18n], [data-i18n-html], option { unicode-bidi: plaintext; }
+        code, pre, bdi { direction: ltr; unicode-bidi: isolate; }
+    </style>
+    <style id="i18n-anti-fouc">html.i18n-pending body { opacity: 0 !important; } body { transition: opacity 0.12s ease-in-out; }</style>
+    <script>
+        (function(){
+            try {
+                var l = localStorage.getItem('user_lang');
+                if (l) {
+                    document.documentElement.setAttribute('lang', l);
+                    document.documentElement.setAttribute('dir', 'ltr');
+                    if (l !== 'en') document.documentElement.classList.add('i18n-pending');
+                } else {
+                    document.documentElement.classList.add('i18n-pending');
+                }
+                setTimeout(function(){ document.documentElement.classList.remove('i18n-pending'); }, 220);
+            } catch(e){}
+        })();
+    </script>
+</head>
+<body class="bg-brand-dark antialiased bg-frost-pattern selection:bg-brand-accent selection:text-white overflow-x-hidden w-full">
+
+    <canvas id="snow-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-10 opacity-65"></canvas>
+
+    <div class="relative w-full overflow-hidden min-h-screen flex flex-col z-20">
+
+        <div class="hero-glow absolute top-24 left-[8%] md:left-1/4 w-72 h-72 md:w-96 md:h-96 bg-red-600 rounded-full mix-blend-screen filter blur-[120px] md:blur-[150px] opacity-15 animate-pulse-slow -z-10 pointer-events-none"></div>
+        <div class="hero-glow absolute bottom-1/4 right-[8%] md:right-1/4 w-72 h-72 md:w-96 md:h-96 bg-emerald-600 rounded-full mix-blend-screen filter blur-[120px] md:blur-[150px] opacity-15 animate-pulse-slow delay-1000 -z-10 pointer-events-none"></div>
+
+        <!-- Holiday Top Strip -->
+        <div class="w-full bg-gradient-to-r from-red-950/90 via-emerald-950/90 to-red-950/90 border-b border-amber-500/20 text-amber-200 text-xs py-1.5 px-4 text-center font-medium tracking-wide z-50">
+            <span class="inline-flex items-center gap-2">
+                <i class="fas fa-snowflake text-amber-400 animate-spin" style="animation-duration: 8s;"></i>
+                <span data-i18n="holiday_banner">Merry Christmas &amp; Happy Holidays from Kaizen — Vantix HUB Winter Frost Edition</span>
+                <i class="fas fa-holly-berry text-red-400"></i>
+            </span>
+        </div>
+
+        <nav class="sticky w-full z-50 top-0 transition-all duration-300" id="navbar">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-20">
+                    <div class="flex-shrink-0 flex items-center">
+                        <a href="#home" class="flex items-center gap-3 group" aria-label="Vantix HUB Home">
+                            <div class="relative w-10 h-10 rounded-xl overflow-hidden border border-amber-400/40 bg-brand-card shadow-[0_0_15px_rgba(220,38,38,0.3)] group-hover:scale-105 transition-transform">
+                                <img src="assets/vantix-cover.png" alt="Vantix HUB Logo" class="w-full h-full object-cover">
+                            </div>
+                            <div class="flex items-baseline gap-1">
+                                <span class="font-display font-bold text-xl sm:text-2xl tracking-tight text-white">VANTIX</span>
+                                <span class="font-display font-bold text-xl sm:text-2xl text-amber-400">HUB</span>
+                            </div>
+                        </a>
+                    </div>
+                    
+                    <div class="hidden md:flex items-center space-x-6">
+                        <a href="#home" data-i18n="nav_home" class="hover:text-amber-400 px-3 py-2 rounded-md text-sm font-medium transition-colors">Home</a>
+                        <a href="#about" data-i18n="nav_about" class="hover:text-amber-400 px-3 py-2 rounded-md text-sm font-medium transition-colors">About Kaizen</a>
+                        <a href="#projects" data-i18n="nav_projects" class="hover:text-amber-400 px-3 py-2 rounded-md text-sm font-medium transition-colors">Scripts Hub</a>
+                        <a href="#projects" onclick="filterProjects('Roblox')" data-i18n="nav_roblox" class="text-emerald-400 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors flex items-center gap-1.5"><i class="fas fa-futbol text-xs"></i> <span>TFB &amp; ATF</span></a>
+                        <a href="https://discord.gg/M7wtkdjYry" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-red-600/25 to-amber-500/20 hover:from-red-600 hover:to-amber-600 text-amber-300 hover:text-white border border-red-500/40 hover:border-amber-400 text-sm font-semibold transition-all shadow-[0_0_15px_rgba(220,38,38,0.25)] flex items-center gap-2">
+                            <i class="fab fa-discord text-xs"></i>
+                            <span>Discord</span>
+                        </a>
+                        
+                        <div class="h-6 w-px bg-white/15"></div>
+
+                        <button onclick="toggleLiteMode()" id="liteToggleBtn" class="text-emerald-300/70 hover:text-amber-400 transition-colors" title="Toggle Lite Mode">
+                            <i class="fas fa-snowflake"></i>
+                        </button>
+
+                        <div id="oyb-custom-lang-wrapper" class="relative">
+                            <button type="button" onclick="toggleOybLangMenu(event)" class="h-9 px-2.5 rounded-xl bg-brand-card hover:bg-brand-elevated border border-surface-border hover:border-amber-500/40 text-xs text-emerald-50 flex items-center gap-1.5 transition-colors cursor-pointer shrink-0" title="Change Language">
+                                <span data-oyb-lang-flag class="text-sm leading-none">🇺🇸</span>
+                                <span data-oyb-lang-label class="hidden sm:inline font-medium max-w-[90px] truncate">English</span>
+                                <span data-oyb-lang-code class="sm:hidden font-mono text-[10px] uppercase">EN</span>
+                                <i class="fas fa-chevron-down text-[9px] text-emerald-300/70 ml-0.5"></i>
+                            </button>
+                            <div id="oyb-custom-lang-menu" class="hidden absolute right-0 mt-2 w-64 max-w-[88vw] rounded-2xl bg-[#0b1510] border border-surface-border shadow-2xl p-2 z-50">
+                                <div class="relative mb-2">
+                                    <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-emerald-400/50 text-[11px]"></i>
+                                    <input type="text" id="oyb-lang-search-input" oninput="filterOybLangList(this.value)" placeholder="Search language..." class="w-full h-8 pl-8 pr-2.5 rounded-xl bg-[#070d0a] border border-surface-border text-xs text-white outline-none focus:border-amber-500">
+                                </div>
+                                <div id="oyb-lang-options-list" class="max-h-60 overflow-y-auto space-y-1 pr-0.5"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="md:hidden flex items-center gap-2.5">
+                        <a href="https://discord.gg/M7wtkdjYry" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-lg bg-red-600/20 border border-red-500/40 text-amber-300 hover:bg-red-600 hover:text-white text-xs font-semibold flex items-center gap-1.5 transition-all">
+                            <i class="fab fa-discord text-[11px]"></i>
+                            <span>Discord</span>
+                        </a>
+                        <button onclick="toggleLiteMode()" class="text-emerald-300/70 hover:text-amber-400"><i class="fas fa-snowflake"></i></button>
+                        <select id="langSelectorMobile" onchange="changeLanguage(this.value)" class="bg-brand-card border border-white/10 text-white text-xs rounded-lg p-1.5 focus:ring-amber-500 focus:border-amber-500 outline-none">
+                            <option value="en">EN</option>
+                            <option value="ar">AR</option>
+                            <option value="pt">PT</option>
+                            <option value="es">ES</option>
+                            <option value="id">ID</option>
+                            <option value="tl">TL</option>
+                            <option value="vi">VI</option>
+                            <option value="th">TH</option>
+                            <option value="ru">RU</option>
+                            <option value="tr">TR</option>
+                            <option value="ko">KO</option>
+                            <option value="hi">HI</option>
+                            <option value="fr">FR</option>
+                            <option value="de">DE</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <section id="home" class="relative pt-16 pb-20 lg:pt-28 lg:pb-32 overflow-hidden flex flex-col justify-center min-h-[85vh]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center w-full">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-red-500/10 border border-amber-500/30 text-amber-300 mb-8 animate-float text-xs sm:text-sm shadow-[0_0_20px_rgba(245,158,11,0.12)]">
+                    <i class="fas fa-sleigh text-red-400"></i>
+                    <span data-i18n="hero_badge" class="break-words font-medium">Holiday Edition 2026 • Created by Kaizen</span>
+                </div>
+
+                <div class="flex justify-center mb-6">
+                    <div class="relative w-24 h-24 sm:w-28 sm:h-28 rounded-3xl overflow-hidden border-2 border-amber-400/50 shadow-[0_0_40px_rgba(220,38,38,0.35)] bg-brand-card">
+                        <img src="assets/vantix-cover.png" alt="Vantix HUB Official Emblem" class="w-full h-full object-cover">
+                    </div>
+                </div>
+                
+                <h1 class="text-4xl sm:text-6xl md:text-7xl font-display font-bold tracking-tight mb-6 break-words flex flex-col items-center justify-center gap-2 sm:gap-3">
+                    <span data-i18n="hero_title_1" class="block text-2xl sm:text-3xl md:text-4xl font-semibold text-emerald-100/80 tracking-normal">Welcome to</span>
+                    <span dir="ltr" class="inline-flex items-center justify-center gap-3">
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-amber-300 to-emerald-400 glow-crimson">VANTIX HUB</span>
+                    </span>
+                </h1>
+                
+                <p data-i18n="hero_desc" dir="ltr" class="mt-4 max-w-2xl text-base sm:text-lg md:text-xl text-emerald-100/70 mx-auto mb-10 leading-relaxed px-2">
+                    The official Roblox script showcase of Kaizen. Featuring Vantix HUB — high-precision, optimized Luau loaders engineered for Touch Football (TFB) and ATF Match Pitch.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center px-4">
+                    <a href="#projects" class="px-8 py-4 bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white rounded-xl font-semibold transition-all shadow-[0_0_25px_rgba(220,38,38,0.4)] hover:shadow-[0_0_35px_rgba(220,38,38,0.6)] flex items-center justify-center gap-2 border border-red-400/30">
+                        <i class="fas fa-gifts text-amber-300"></i> <span data-i18n="btn_explore">Get Scripts</span>
+                    </a>
+                    <a href="#about" class="px-8 py-4 bg-emerald-500/10 border border-emerald-500/30 hover:bg-emerald-500/20 text-emerald-100 rounded-xl font-semibold transition-all flex items-center justify-center gap-2">
+                        <i class="fas fa-star text-amber-400"></i> <span data-i18n="nav_about">About Kaizen</span>
+                    </a>
+                    <a href="https://discord.gg/M7wtkdjYry" target="_blank" rel="noopener" class="px-8 py-4 bg-[#5865F2]/15 border border-[#5865F2]/40 hover:bg-[#5865F2]/30 text-white rounded-xl font-semibold transition-all flex items-center justify-center gap-2">
+                        <i class="fab fa-discord text-[#7289da]"></i> <span data-i18n="btn_join">Join Discord</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="py-20 border-y border-emerald-500/10 bg-black/30 backdrop-blur-md w-full">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 fade-in-section">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h2 class="text-3xl font-display font-bold mb-6"><span data-i18n="about_title_1">Engineered by</span> <span class="text-amber-400 glow-gold" data-i18n="about_title_2">Kaizen.</span></h2>
+                        <p data-i18n="about_desc" dir="ltr" class="text-emerald-100/75 mb-6 leading-relaxed">
+                            Vantix HUB is built for competitive Touch Football and ATF Match Pitch players who demand smooth performance, clean execution, and instant loader updates.
+                        </p>
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 shrink-0 rounded-xl bg-red-500/10 border border-red-500/20 flex items-center justify-center text-red-400 text-xl"><i class="fas fa-code"></i></div>
+                                <div>
+                                    <h4 class="font-semibold text-white" data-i18n="about_lang">Core Stack</h4>
+                                    <p class="text-sm text-emerald-200/60">Luau Scripting, Cloud Loaders, Low-Latency Execution</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 shrink-0 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 text-xl"><i class="fas fa-futbol"></i></div>
+                                <div>
+                                    <h4 class="font-semibold text-white" data-i18n="about_spec">Supported Games</h4>
+                                    <p class="text-sm text-emerald-200/60">Touch Football (TFB) &amp; ATF Match Pitch</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-8">
+                            <a href="#projects" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30 font-semibold transition-all text-sm">
+                                <i class="fas fa-snowflake"></i> <span data-i18n="about_browse_btn">Browse Vantix Scripts</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="code-snippet p-4 sm:p-6 rounded-xl font-mono text-xs sm:text-sm shadow-2xl relative overflow-hidden group max-w-full border border-emerald-500/15">
+                        <div class="absolute top-0 left-0 w-full h-1 festive-border"></div>
+                        <div class="flex items-center gap-2 mb-4">
+                            <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                            <div class="w-3 h-3 rounded-full bg-amber-400"></div>
+                            <div class="w-3 h-3 rounded-full bg-emerald-500"></div>
+                            <span class="text-emerald-300/50 text-xs ml-2">VantixHub.luau</span>
+                        </div>
+                        <pre class="text-emerald-100/90 overflow-x-auto modal-scroll max-w-full pb-2"><code><span class="text-emerald-500/60">-- Vantix HUB | Winter Frost 2026</span>
+<span class="text-red-400">local</span> <span class="text-amber-300">VantixHUB</span> = {}
+VantixHUB.Author = <span class="text-emerald-400">"Kaizen"</span>
+VantixHUB.Theme = <span class="text-emerald-400">"Christmas_2026"</span>
+VantixHUB.Games = { <span class="text-emerald-400">"TFB"</span>, <span class="text-emerald-400">"ATF Match Pitch"</span> }
+
+<span class="text-red-400">function</span> <span class="text-amber-300">VantixHUB:Init</span>()
+    print(<span class="text-emerald-400">"[Vantix HUB] Loaded by "</span> .. self.Author)
+    <span class="text-red-400">return true</span>
+<span class="text-red-400">end</span>
+
+VantixHUB:Init()</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="py-24 relative flex-grow w-full">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 fade-in-section">
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl md:text-4xl font-display font-bold mb-4" data-i18n="projects_title">Vantix HUB Scripts &amp; Loaders</h2>
+                    <p class="text-emerald-100/70 max-w-2xl mx-auto" data-i18n="projects_desc">Copy the official loader for your game directly below or open the card to inspect details and connect with the community.</p>
+                </div>
+
+                <div id="filter-tabs" class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-10"></div>
+
+                <div id="loading-spinner" class="flex flex-col items-center justify-center py-10 hidden">
+                    <div class="w-10 h-10 border-4 border-red-500/30 border-t-amber-400 rounded-full animate-spin mb-4"></div>
+                    <p class="text-amber-300 animate-pulse" data-i18n="loading_db">Loading Vantix database...</p>
+                </div>
+
+                <div id="projects-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 w-full"></div>
+                
+                <div id="error-message" class="hidden text-center text-red-400 p-4 border border-red-500/20 bg-red-500/10 rounded-xl max-w-2xl mx-auto mt-8" data-i18n="error_db">
+                    Failed to load local script database.
+                </div>
+            </div>
+        </section>
+
+        <footer class="border-t border-emerald-500/10 bg-black/45 pt-16 pb-8 w-full">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 fade-in-section">
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 mb-12 text-center sm:text-left">
+                    <div class="flex flex-col items-center sm:items-start">
+                        <a href="#home" class="flex items-center gap-2.5 mb-4 group" aria-label="Vantix HUB Home">
+                            <img src="assets/vantix-cover.png" alt="Vantix HUB" class="h-8 w-8 rounded-lg object-cover border border-amber-400/40">
+                            <span class="font-display font-bold text-lg text-white">VANTIX <span class="text-amber-400">HUB</span></span>
+                        </a>
+                        <p class="text-emerald-200/50 text-xs leading-relaxed max-w-xs" dir="ltr" data-i18n="footer_desc">
+                            Official Vantix HUB showcase by Kaizen. High-performance Roblox scripts for TFB and ATF Match Pitch.
+                        </p>
+                    </div>
+
+                    <div>
+                        <h4 class="text-white font-semibold text-sm mb-4" data-i18n="quick_links">Quick Navigation</h4>
+                        <ul class="space-y-2 text-xs text-emerald-200/60">
+                            <li><a href="#home" class="hover:text-amber-400 transition-colors" data-i18n="nav_home">Home</a></li>
+                            <li><a href="#about" class="hover:text-amber-400 transition-colors" data-i18n="nav_about">About Kaizen</a></li>
+                            <li><a href="#projects" class="hover:text-amber-400 transition-colors" data-i18n="nav_projects">Scripts Hub</a></li>
+                            <li><a href="#projects" onclick="filterProjects('Roblox')" class="hover:text-amber-400 transition-colors" data-i18n="nav_roblox">TFB &amp; ATF</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="text-white font-semibold text-sm mb-4" data-i18n="featured_projects">Featured Scripts</h4>
+                        <ul class="space-y-2 text-xs text-emerald-200/60">
+                            <li><a href="#projects" onclick="openModalByName('Vantix HUB — TFB (Touch Football)'); event.preventDefault();" class="hover:text-amber-400 transition-colors flex items-center justify-center sm:justify-start gap-1.5"><i class="fas fa-futbol text-[10px] text-red-400"></i> TFB (Touch Football)</a></li>
+                            <li><a href="#projects" onclick="openModalByName('Vantix HUB — ATF (ATF Match Pitch)'); event.preventDefault();" class="hover:text-amber-400 transition-colors flex items-center justify-center sm:justify-start gap-1.5"><i class="fas fa-trophy text-[10px] text-amber-400"></i> ATF Match Pitch</a></li>
+                            <li><a href="https://discord.gg/M7wtkdjYry" target="_blank" rel="noopener" class="hover:text-amber-400 transition-colors flex items-center justify-center sm:justify-start gap-1.5"><i class="fab fa-discord text-[10px] text-emerald-400"></i> Vantix Discord</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="text-white font-semibold text-sm mb-4" data-i18n="official_channels">Community</h4>
+                        <div class="flex flex-wrap justify-center sm:justify-start gap-3">
+                            <a href="https://discord.gg/M7wtkdjYry" target="_blank" rel="noopener" class="px-4 h-10 rounded-full bg-[#5865F2]/15 border border-[#5865F2]/30 flex items-center justify-center gap-2 hover:bg-[#5865F2] text-white text-xs font-semibold transition-all" aria-label="Vantix HUB Discord">
+                                <i class="fab fa-discord text-base"></i> Discord Server
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-emerald-200/40 text-sm border-t border-emerald-500/10 pt-8 text-center">
+                    &copy; <span id="year"></span> <span data-i18n="rights">Vantix HUB by Kaizen. All rights reserved.</span>
+                </div>
+            </div>
+        </footer>
+
+    </div> 
+
+    <div id="project-modal" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-4 sm:p-6 opacity-0 transition-opacity duration-300 w-full">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-sm cursor-pointer" onclick="closeModal()"></div>
+        <div id="modal-content" class="relative bg-brand-card w-full max-w-5xl h-[90vh] rounded-2xl border border-amber-500/20 shadow-[0_0_50px_rgba(220,38,38,0.2)] overflow-hidden flex flex-col md:flex-row transform scale-95 transition-transform duration-300 mx-auto"></div>
+    </div>
+
+    <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 pointer-events-none"></div>
+
+    <script src="translationsmain.js?v=1.0.0"></script>
+    <script src="projects.js?v=1.0.0"></script>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Subtle Winter Snowfall Canvas
+        (function initSnow() {
+            const canvas = document.getElementById('snow-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let width, height, flakes = [];
+            const FLAKE_COUNT = 55;
+
+            function resize() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resize);
+            resize();
+
+            for (let i = 0; i < FLAKE_COUNT; i++) {
+                flakes.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    r: Math.random() * 2.4 + 0.8,
+                    d: Math.random() * 0.8 + 0.3,
+                    vx: (Math.random() - 0.5) * 0.4
+                });
+            }
+
+            function draw() {
+                if (!document.body.classList.contains('lite-mode')) {
+                    ctx.clearRect(0, 0, width, height);
+                    ctx.fillStyle = 'rgba(236, 253, 245, 0.7)';
+                    ctx.beginPath();
+                    for (let i = 0; i < flakes.length; i++) {
+                        const f = flakes[i];
+                        ctx.moveTo(f.x, f.y);
+                        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2, true);
+                        f.y += f.d;
+                        f.x += f.vx;
+                        if (f.y > height) { f.y = -5; f.x = Math.random() * width; }
+                        if (f.x > width) f.x = 0;
+                        if (f.x < 0) f.x = width;
+                    }
+                    ctx.fill();
+                }
+                requestAnimationFrame(draw);
+            }
+            draw();
+        })();
+
+        let currentLang = 'en';
+        function applyMainSiteLanguage(lang) {
+            currentLang = (typeof translations !== 'undefined' && translations[lang]) ? lang : 'en';
+            if (typeof updateCustomLangTriggerUI === 'function') updateCustomLangTriggerUI(currentLang);
+            const mobSel = document.getElementById('langSelectorMobile');
+            if (mobSel) mobSel.value = currentLang;
+            document.documentElement.setAttribute('lang', currentLang);
+            document.documentElement.setAttribute('dir', 'ltr');
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (typeof translations !== 'undefined' && translations[currentLang] && translations[currentLang][key]) {
+                    el.innerHTML = translations[currentLang][key];
+                }
+            });
+            document.documentElement.classList.remove('i18n-pending');
+            if (typeof allProjects !== 'undefined' && Array.isArray(allProjects) && allProjects.length > 0) {
+                renderFilterTabs();
+                renderProjects(document.querySelector('.filter-btn.bg-brand-accent')?.getAttribute('data-cat') || 'All');
+            }
+        }
+        if (typeof initOybLanguageOnce === 'function') {
+            initOybLanguageOnce(applyMainSiteLanguage);
+        }
+        function changeLanguage(lang) {
+            if (typeof setOybUserLanguage === 'function') {
+                setOybUserLanguage(lang, applyMainSiteLanguage);
+            } else {
+                applyMainSiteLanguage(lang);
+            }
+        }
+
+        let isLiteMode = false;
+        function toggleLiteMode() {
+            isLiteMode = !isLiteMode;
+            if(isLiteMode) {
+                document.body.classList.add('lite-mode');
+                showToast(translations[currentLang]["perf_mode"] + " ON", 'info');
+                const btn = document.getElementById('liteToggleBtn');
+                if (btn) btn.classList.add('text-amber-400');
+            } else {
+                document.body.classList.remove('lite-mode');
+                showToast(translations[currentLang]["perf_mode"] + " OFF", 'info');
+                const btn = document.getElementById('liteToggleBtn');
+                if (btn) btn.classList.remove('text-amber-400');
+            }
+        }
+
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) navbar.classList.add('bg-[#070d0a]/80', 'bg-black-scrolled', 'backdrop-blur-md', 'border-b', 'border-amber-500/15', 'shadow-lg');
+            else navbar.classList.remove('bg-[#070d0a]/80', 'bg-black-scrolled', 'backdrop-blur-md', 'border-b', 'border-amber-500/15', 'shadow-lg');
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); } });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.fade-in-section').forEach((section) => observer.observe(section));
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bgColor = type === 'success' ? 'bg-emerald-500/20' : 'bg-amber-500/20';
+            const borderColor = type === 'success' ? 'border-emerald-500/50' : 'border-amber-500/50';
+            const textColor = type === 'success' ? 'text-emerald-400' : 'text-amber-400';
+            const icon = type === 'success' ? 'fa-check-circle' : 'fa-snowflake';
+
+            toast.className = `px-5 py-3 rounded-xl shadow-lg backdrop-blur-md border ${borderColor} ${bgColor} text-sm font-semibold text-white transform transition-all duration-300 translate-y-10 opacity-0 flex items-center gap-3`;
+            toast.innerHTML = `<i class="fas ${icon} ${textColor} text-lg"></i> <span>${message}</span>`;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => toast.classList.remove('translate-y-10', 'opacity-0'));
+            setTimeout(() => {
+                toast.classList.add('translate-y-10', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        function slugify(text) {
+            if (!text) return '';
+            return text.toString().toLowerCase().trim()
+                .replace(/[\s_]+/g, '-').replace(/[^\w\-]+/g, '')
+                .replace(/\-\-+/g, '-').replace(/^-+/, '').replace(/-+$/, '');
+        }
+
+        function updateURL(projectName) {
+            if (projectName) {
+                const slug = slugify(projectName);
+                window.history.pushState({project: projectName}, '', `?project=${slug}`);
+            } else {
+                window.history.pushState({}, '', window.location.pathname);
+            }
+        }
+
+        function checkURLForProject() {
+            if (!allProjects || allProjects.length === 0) return;
+            const urlParams = new URLSearchParams(window.location.search);
+            const pName = urlParams.get('project');
+            if (pName) {
+                const projIndex = allProjects.findIndex(p => slugify(p.name) === pName.toLowerCase());
+                if (projIndex !== -1) setTimeout(() => openModal(projIndex), 250);
+            }
+        }
+
+        window.openModalByName = function(name) {
+            if (!allProjects || allProjects.length === 0) return;
+            const projIndex = allProjects.findIndex(p =>
+                p.name.toLowerCase() === name.toLowerCase() ||
+                slugify(p.name) === slugify(name)
+            );
+            if (projIndex !== -1) openModal(projIndex);
+        };
+
+        window.projectContents = {};
+        window.currentFetchedScript = "";
+
+        window.copyProjectContent = function(btnId) {
+            const content = window.projectContents[btnId];
+            if (!content) return;
+            executeCopy(content, btnId);
+        };
+
+        function executeCopy(content, btnId) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(content).then(() => markCopied(btnId)).catch(() => fallbackCopy(content, btnId));
+            } else {
+                fallbackCopy(content, btnId);
+            }
+        }
+
+        function fallbackCopy(content, btnId) {
+            const textArea = document.createElement("textarea");
+            textArea.value = content;
+            textArea.style.position = "fixed";
+            textArea.style.opacity = "0";
+            document.body.appendChild(textArea);
+            textArea.focus(); textArea.select();
+            try {
+                document.execCommand('copy');
+                markCopied(btnId);
+            } catch (err) {
+                showToast('Failed to copy', 'error');
+            }
+            document.body.removeChild(textArea);
+        }
+
+        function markCopied(btnId) {
+            showToast(translations[currentLang]["copied"], 'success');
+            const btn = document.getElementById(btnId);
+            if(btn) {
+                const originalHTML = btn.innerHTML;
+                btn.innerHTML = `<i class="fas fa-check text-emerald-400"></i> <span class="text-emerald-400">${translations[currentLang]["copied"]}</span>`;
+                btn.classList.add('border-emerald-500/60', 'bg-emerald-500/15');
+                setTimeout(() => {
+                    btn.innerHTML = originalHTML;
+                    btn.classList.remove('border-emerald-500/60', 'bg-emerald-500/15');
+                }, 2000);
+            }
+        }
+
+        window.openModal = function(index) {
+            const project = window.filteredProjectsData[index];
+            if(!project) return;
+            updateURL(project.name);
+
+            const modal = document.getElementById('project-modal');
+            const modalContent = document.getElementById('modal-content');
+            const t = translations[currentLang];
+            const actionType = project.actionType || 'copy';
+            let actionHTML = '';
+
+            const connectHTML = `
+                <div class="bg-black/30 p-3 rounded-xl border border-emerald-500/15 shrink-0 mt-3">
+                    <p class="text-xs text-emerald-200/70 mb-2 font-semibold">${t.modal_connect}</p>
+                    <div class="flex gap-2">
+                        <a href="https://discord.gg/M7wtkdjYry" target="_blank" rel="noopener" class="flex-1 py-2 rounded-lg bg-[#5865F2]/15 text-[#7289da] border border-[#5865F2]/30 flex items-center justify-center gap-2 hover:bg-[#5865F2] hover:text-white transition-all text-xs font-semibold">
+                            <i class="fab fa-discord"></i> Discord
+                        </a>
+                    </div>
+                </div>
+            `;
+
+            if (actionType === 'copy') {
+                const modalBtnId = `modal-copy-btn-${index}`;
+                window.projectContents[modalBtnId] = project.copyContent;
+                const safeContent = project.copyContent.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+                actionHTML = `
+                    <div class="flex-grow flex flex-col min-h-0 w-full">
+                        <p class="text-sm text-emerald-200/70 mb-2 flex items-center gap-2 shrink-0"><i class="fas fa-terminal text-amber-400"></i> ${t.modal_script_content}</p>
+                        <div class="bg-[#040806] p-4 rounded-xl border border-emerald-500/20 font-mono text-xs text-amber-300 overflow-y-auto modal-scroll flex-grow relative group/code w-full min-h-0">
+                            <pre class="whitespace-pre-wrap break-all md:whitespace-pre md:break-normal w-full">${safeContent}</pre>
+                            <div class="absolute top-2 right-2 opacity-0 group-hover/code:opacity-100 transition-opacity hidden md:block">
+                                <span class="bg-black/80 text-[10px] text-emerald-300/70 px-2 py-1 rounded">${t.modal_readonly}</span>
+                            </div>
+                        </div>
+                        <button id="${modalBtnId}" onclick="copyProjectContent('${modalBtnId}')" 
+                                class="w-full py-3 bg-red-600/25 hover:bg-red-600 text-white text-center rounded-xl font-bold transition-all text-sm border border-red-500/50 flex items-center justify-center gap-2 shrink-0 mt-3 cursor-pointer">
+                            <i class="far fa-copy"></i> ${t.modal_copy_clip}
+                        </button>
+                        ${connectHTML}
+                    </div>
+                `;
+            } else if (actionType === 'link') {
+                const linkData = project.linkData || { url: '#', btnText: 'Open Link' };
+                const iconElement = linkData.iconClass ? `<i class="${linkData.iconClass} text-lg"></i>` : '<i class="fas fa-external-link-alt text-lg"></i>';
+                actionHTML = `
+                    <div class="mt-4 flex-grow flex flex-col gap-3 w-full">
+                        <a href="${linkData.url}" target="_blank" rel="noopener"
+                                class="w-full py-4 bg-red-600/25 hover:bg-red-600 text-white text-center rounded-xl font-bold transition-all text-sm border border-red-500/50 flex items-center justify-center gap-3 shrink-0">
+                            ${iconElement} <span class="tracking-wide">${linkData.btnText}</span>
+                        </a>
+                        ${connectHTML}
+                    </div>
+                `;
+            }
+
+            modalContent.innerHTML = `
+                <button onclick="closeModal()" class="absolute top-4 right-4 z-10 w-8 h-8 flex items-center justify-center bg-black/60 hover:bg-red-600 text-white rounded-full transition-colors backdrop-blur-md border border-white/10 shadow-lg group" aria-label="Close modal">
+                    <i class="fas fa-times group-hover:scale-110 transition-transform"></i>
+                </button>
+                <div class="w-full h-48 md:h-auto md:w-2/5 bg-[#040806] p-4 flex items-center justify-center border-b md:border-b-0 md:border-r border-emerald-500/15 relative shrink-0">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-red-900/20 via-transparent to-emerald-900/20"></div>
+                    <img src="${project.imageUrl}" class="relative max-w-full max-h-[240px] md:max-h-[80%] object-contain rounded-xl drop-shadow-[0_0_25px_rgba(245,158,11,0.25)]" 
+                         alt="${project.name} - Vantix HUB by Kaizen" loading="lazy" decoding="async">
+                </div>
+                <div class="w-full md:w-3/5 p-5 md:p-6 flex flex-col bg-brand-card overflow-hidden h-full">
+                    <div class="inline-block px-3 py-1 bg-amber-500/10 border border-amber-500/30 rounded-full text-[10px] font-mono text-amber-300 w-max mb-2 shrink-0">
+                        ${project.badge}
+                    </div>
+                    <h3 class="text-xl sm:text-2xl md:text-3xl font-display font-bold text-white mb-1 shrink-0 break-words">${project.name}</h3>
+                    <p class="text-emerald-200/60 text-xs mb-3 flex items-center gap-2 shrink-0"><i class="fas fa-folder-open text-red-400"></i> ${t.modal_category}: ${project.mainCategory}</p>
+                    ${actionHTML}
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            requestAnimationFrame(() => {
+                modal.classList.remove('opacity-0');
+                modalContent.classList.remove('scale-95');
+                modalContent.classList.add('scale-100');
+            });
+            document.body.style.overflow = 'hidden';
+        };
+
+        window.closeModal = function() {
+            const modal = document.getElementById('project-modal');
+            const modalContent = document.getElementById('modal-content');
+            modal.classList.add('opacity-0');
+            modalContent.classList.remove('scale-100');
+            modalContent.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                document.body.style.overflow = '';
+                updateURL(null);
+            }, 300);
+        };
+
+        let allProjects = [];
+        window.filteredProjectsData = [];
+
+        function loadManualProjects() {
+            try {
+                if (typeof myProjectsData === 'undefined') throw new Error("Local data not found");
+                allProjects = myProjectsData;
+                if (typeof initOybLanguageOnce === 'function') { initOybLanguageOnce(applyMainSiteLanguage); } else { applyMainSiteLanguage('en'); }
+                checkURLForProject();
+            } catch (error) {
+                document.getElementById('error-message').classList.remove('hidden');
+            }
+        }
+
+        function renderFilterTabs() {
+            const tabsContainer = document.getElementById('filter-tabs');
+            const categories = ['All', ...new Set(allProjects.map(p => p.mainCategory))];
+            tabsContainer.innerHTML = categories.map(cat => `
+                <button onclick="filterProjects('${cat}')" data-cat="${cat}"
+                        class="filter-btn px-5 py-2 text-sm sm:text-base rounded-full font-semibold transition-all duration-300 border ${cat === 'All' ? 'bg-brand-accent text-white border-brand-accent shadow-[0_0_18px_rgba(220,38,38,0.4)]' : 'bg-brand-card text-emerald-200/70 border-white/10 hover:bg-brand-elevated hover:text-white'}">
+                    ${cat}
+                </button>
+            `).join('');
+        }
+
+        window.filterProjects = function(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.getAttribute('data-cat') === category) {
+                    btn.className = "filter-btn px-5 py-2 text-sm sm:text-base rounded-full font-semibold transition-all duration-300 border border-brand-accent bg-brand-accent text-white shadow-[0_0_18px_rgba(220,38,38,0.4)]";
+                } else {
+                    btn.className = "filter-btn px-5 py-2 text-sm sm:text-base rounded-full font-semibold transition-all duration-300 border border-white/10 bg-brand-card text-emerald-200/70 hover:bg-brand-elevated hover:text-white";
+                }
+            });
+            renderProjects(category);
+        };
+
+        function renderProjects(category) {
+            const container = document.getElementById('projects-container');
+            container.innerHTML = '';
+            window.projectContents = {};
+
+            const filtered = category === 'All' ? allProjects : allProjects.filter(p => p.mainCategory === category);
+            window.filteredProjectsData = filtered;
+            const t = translations[currentLang];
+
+            filtered.forEach((project, index) => {
+                const actionType = project.actionType || 'copy';
+                let buttonHTML = '';
+                if (actionType === 'copy') {
+                    const btnId = `card-copy-btn-${index}`;
+                    window.projectContents[btnId] = project.copyContent;
+                    buttonHTML = `
+                        <button id="${btnId}" onclick="event.stopPropagation(); copyProjectContent('${btnId}')" 
+                                class="w-full py-3 bg-red-600/20 hover:bg-red-600 text-center rounded-xl font-semibold transition-all text-sm border border-red-500/40 hover:border-amber-400 flex items-center justify-center gap-2 cursor-pointer text-white">
+                            <i class="far fa-copy text-amber-300"></i> ${t.btn_copy}
+                        </button>
+                    `;
+                } else {
+                    buttonHTML = `
+                        <button onclick="event.stopPropagation(); openModal(${index})"
+                           class="w-full py-3 bg-emerald-500/15 hover:bg-emerald-600 text-center rounded-xl font-semibold transition-all text-sm border border-emerald-500/30 hover:border-emerald-400 flex items-center justify-center gap-2 cursor-pointer text-white">
+                            <i class="fab fa-discord text-amber-300"></i> ${t.btn_view}
+                        </button>
+                    `;
+                }
+
+                let descriptionText = actionType === 'copy' ? t.desc_copy : t.desc_link;
+
+                const cardHTML = `
+                <div class="bg-brand-card rounded-2xl border border-emerald-500/15 card-hover relative overflow-hidden flex flex-col h-full group">
+                    <div class="h-48 w-full bg-[#040806] relative overflow-hidden flex items-center justify-center border-b border-emerald-500/15 cursor-pointer group/img" onclick="openModal(${index})">
+                        <img src="${project.imageUrl}" 
+                             alt="${project.name} | Vantix HUB by Kaizen" 
+                             class="w-full h-full object-cover transition-transform duration-700 group-hover/img:scale-110 group-hover/img:blur-[2px]" 
+                             loading="lazy" decoding="async">
+                        <div class="absolute inset-0 bg-red-900/25 opacity-0 group-hover/img:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <div class="w-12 h-12 rounded-full bg-black/70 backdrop-blur-sm text-amber-300 flex items-center justify-center transform scale-50 group-hover/img:scale-100 transition-all duration-300 border border-amber-400/40 shadow-lg">
+                                <i class="fas fa-expand text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="absolute top-4 right-4 px-3 py-1 bg-black/75 backdrop-blur-md rounded-full text-xs font-mono text-amber-300 border border-amber-400/30 shadow-md z-10">
+                            ${project.badge}
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-xl font-display font-bold text-white mb-2 cursor-pointer hover:text-amber-400 transition-colors w-full break-words" onclick="openModal(${index})">${project.name}</h3>
+                        <p class="text-emerald-100/65 mb-6 text-sm flex-grow">${descriptionText}</p>
+                        ${buttonHTML}
+                    </div>
+                </div>`;
+                container.innerHTML += cardHTML;
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', loadManualProjects);
+    </script>
+</body>
+</html>

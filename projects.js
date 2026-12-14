@@ -9,15 +9,6 @@ const myProjectsData = [
         badge: "TFB • Touch Football"
     },
     {
-        name: "Vantix HUB — ATF (ATF Match Pitch)",
-        actionType: "copy",
-        copyContent: 'loadstring(game:HttpGet("https://api.oybofficial.com/api/v1/loader/vantixhubatf.lua"))()',
-        placeId: "102890640294336",
-        imageUrl: "assets/vantix-cover.svg",
-        mainCategory: "Roblox",
-        badge: "ATF Match Pitch"
-    },
-    {
         name: "Vantix HUB — Discord Community",
         actionType: "link",
         linkData: {
